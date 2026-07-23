@@ -1,22 +1,35 @@
-## Deploy to Glitch
+# Favorites Context API — JSON Server
 
-Will sleep after a while.
+API fake de favoritos (json-server) usada na aula de Context API, pronta para deploy na Vercel.
 
-1. Register for [Glitch](https://glitch.com/) or go to [Glitch/edit](https://glitch.com/)
-2. Click **New Project**
-3. Click **Import from GitHub**
-4. Paste `https://github.com/biankavm/favorites-context-api-json-server` into the URL-input and click OK.
-5. Wait for it to setup
-6. Press **Share**-button to get your URL to live site. It should be something for example like: `https://seemly-truthful-scribe.glitch.me/`. And your DB will be at `https://seemly-truthful-scribe.glitch.me/favoritos`
+## Deploy na Vercel
 
-### Author Links
+A instância dorme após um tempo sem uso.
 
-👋 Hello, I'm Ikram Ul Haq - Web Developer & Programmer
+1. Clone este repositório.
+2. Crie uma conta ou faça login na [Vercel](https://vercel.com).
+3. No dashboard da Vercel, clique em "**+ New Project**" e depois "**Import**" apontando para o seu repositório.
+4. Na tela "**Configure Project**", deixe tudo no padrão e clique em "**Deploy**".
+5. Ao final do deploy, sua API estará no ar. Os favoritos ficam em `https://<seu-projeto>.vercel.app/favoritos` (ou `/api/favoritos`).
 
-☕ [Buy Me A Coffee](https://www.buymeacoffee.com/ikramdeveloper)
+> **Atenção:** na Vercel o banco roda em memória — POSTs e DELETEs funcionam, mas os dados voltam ao estado original do `db.json` quando a função reinicia (cold start).
 
-🚀 Follow Me:
+## Rodando localmente
 
-- [Twitter](https://twitter.com/ikramdeveloper)
-- [LinkedIn](https://www.linkedin.com/in/ikramdeveloper/)
-- [StackOverflow](https://stackoverflow.com/users/13859212/ikram-ul-haq)
+```bash
+npm install
+npm start
+```
+
+A API sobe em `http://localhost:3500/favoritos` (a porta pode ser alterada via variável de ambiente `PORT`).
+
+## Endpoints
+
+| Método | Rota              | Descrição                    |
+| ------ | ----------------- | ---------------------------- |
+| GET    | `/favoritos`      | Lista todos os favoritos     |
+| GET    | `/favoritos/:id`  | Busca um favorito pelo id    |
+| POST   | `/favoritos`      | Adiciona um favorito         |
+| DELETE | `/favoritos/:id`  | Remove um favorito           |
+
+Todas as rotas também respondem com o prefixo `/api` (ex.: `/api/favoritos`).
